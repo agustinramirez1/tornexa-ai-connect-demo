@@ -4,6 +4,8 @@ An independent demonstration of TensorPass AI Connect in a sports league. The we
 
 The goal is to show a useful integration, not to reproduce the TensorPass app or claim affiliation with TensorPass.
 
+**[Open the live demo](https://tornexa-ai-connect-demo.onrender.com/)** (Render Free; the initial request can be delayed after inactivity).
+
 ![Desktop preview of the standalone dashboard](docs/desktop.png)
 
 [Mobile layout preview](docs/mobile.png) (Chromium viewport; not a real iOS device).
@@ -92,7 +94,10 @@ The integration test starts a real local HTTP service and calls the four tools u
 - Domain and HTTP integration tests: 5 passed.
 - Desktop and mobile-viewport Chromium tests: 2 passed.
 - Production build: passed; Vite reports large chunks from the SDK/dependencies.
-- Live AI Wallet sign-in, real model answers and Safari/iOS: **not yet tested**.
+- Live Chromium sign-in with TensorPass Quick: passed on the hosted demo.
+- Live model queries: the model correctly identified AC Norte as leader (6 points) and returned the upcoming fixtures and round 2 scores using the actual `get_standings`, `get_upcoming_matches` and `get_match_results` MCP tools.
+- After updating Zod to 4.6.7: typecheck, five domain/HTTP tests and production build passed; `npm audit --omit=dev` reported zero known vulnerabilities at test time.
+- Native Safari/iOS and the AI Wallet extension: **not yet tested**.
 
 ## Deploy a standalone preview
 
