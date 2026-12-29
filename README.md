@@ -10,6 +10,14 @@ The goal is to show a useful integration, not to reproduce the TensorPass app or
 
 [Mobile layout preview](docs/mobile.png) (Chromium viewport; not a real iOS device).
 
+## Real iPhone validation
+
+[<img src="docs/ios-demo-preview.jpg" alt="AI Connect response on a physical iPhone showing a completed get_standings MCP call" width="320">](docs/ios-demo.mp4)
+
+**[Watch the 24-second iPhone screen recording](docs/ios-demo.mp4)** — captured at normal speed, with audio removed for publication.
+
+On a physical iPhone using a mobile browser, the hosted demo displayed the league dashboard, accepted a suggested question ("Who is leading the league?"), executed the real read-only `get_standings` MCP tool and returned the correct answer: AC Norte, 6 points, two wins, five goals scored and one conceded. The response appeared approximately 11 seconds after submission in this recording. The free-answer flow then offered account connection options. This validates the responsive web integration, not a native iOS implementation or a Safari Web Extension.
+
 ## Run locally
 
 Requirements: Node.js **24 or later** (Node 26 is also supported by this project's declared engine), npm, and an AI Wallet-compatible browser for live AI answers.
@@ -97,7 +105,8 @@ The integration test starts a real local HTTP service and calls the four tools u
 - Live Chromium sign-in with TensorPass Quick: passed on the hosted demo.
 - Live model queries: the model correctly identified AC Norte as leader (6 points) and returned the upcoming fixtures and round 2 scores using the actual `get_standings`, `get_upcoming_matches` and `get_match_results` MCP tools.
 - After updating Zod to 4.6.7: typecheck, five domain/HTTP tests and production build passed; `npm audit --omit=dev` reported zero known vulnerabilities at test time.
-- Native Safari/iOS and the AI Wallet extension: **not yet tested**.
+- Physical iPhone (mobile browser): hosted demo, anonymous AI response and real MCP call passed; see [screen recording](docs/ios-demo.mp4).
+- Native iOS app, Safari-specific behavior and AI Wallet extension: **not yet tested**.
 
 ## Deploy a standalone preview
 
